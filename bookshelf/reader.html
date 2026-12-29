@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>阅读</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="reader-body theme-paper">
+  <header class="rbar" id="rbar">
+    <button id="backBtn" title="返回书架">← 书架</button>
+    <div class="r-title" id="barTitle"></div>
+    <div class="r-actions">
+      <button id="tocBtn" title="目录 (T)">目录</button>
+      <button id="setBtn" title="阅读设置">Aa</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="viewport" id="viewport">
+      <div class="pages" id="pages"></div>
+    </div>
+  </main>
+
+  <footer class="rfoot" id="rfoot">
+    <span id="chLabel"></span>
+    <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="页进度">
+    <span id="pageLabel"></span>
+  </footer>
+
+  <aside class="panel toc-panel" id="tocPanel">
+    <div class="panel-head">
+      <span>目录</span>
+      <button class="panel-close" data-close="tocPanel" title="关闭">×</button>
+    </div>
+    <input id="tocSearch" type="search" placeholder="搜索章节…" autocomplete="off">
+    <ol id="tocList"></ol>
+  </aside>
+
+  <aside class="panel set-panel" id="setPanel">
+    <div class="panel-head">
+      <span>阅读设置</span>
+      <button class="panel-close" data-close="setPanel" title="关闭">×</button>
+    </div>
+    <div class="set-row">
+      <span>字号</span>
+      <button data-font="-">A-</button>
+      <span id="fontVal"></span>
+      <button data-font="+">A+</button>
+    </div>
+    <div class="set-row">
+      <span>行距</span>
+      <button data-lh="-">-</button>
+      <button data-lh="+">+</button>
+    </div>
+    <div class="set-row">
+      <span>字体</span>
+      <button data-fontfamily="serif">宋体</button>
+      <button data-fontfamily="sans">黑体</button>
+    </div>
+    <div class="set-row">
+      <span>主题</span>
+      <button data-theme="paper">纸白</button>
+      <button data-theme="sepia">羊皮</button>
+      <button data-theme="night">夜间</button>
+    </div>
+    <p class="set-tip">
+      ← → / 空格 翻页，T 目录，Esc 关闭面板<br>
+      手机：左右滑动翻页；点屏幕左右两侧翻页，点中间收起/显示工具栏
+    </p>
+  </aside>
+
+  <div class="mask" id="mask"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>
