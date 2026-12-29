@@ -74,6 +74,7 @@ button { font: inherit; cursor: pointer; }
 }
 .reader-body.theme-paper { --bg: #f7f2e7; --fg: #2b2822; --bar: #fcf9f2; --muted: #8d8574; --line: #e6ddcc; }
 .reader-body.theme-sepia { --bg: #f1e4c9; --fg: #3a2f1e; --bar: #f7edd9; --muted: #93836a; --line: #e0d0b0; }
+.reader-body.theme-eye { --bg: #cfe8d2; --fg: #23301f; --bar: #ddf2df; --muted: #5c7660; --line: #b3d3b7; }
 .reader-body.theme-night { --bg: #17191b; --fg: #c4c3bd; --bar: #1f2225; --muted: #7d7f84; --line: #2c3034; }
 
 .rbar {
@@ -93,6 +94,7 @@ button { font: inherit; cursor: pointer; }
   column-fill: auto;
   column-gap: 60px;
   font-family: var(--reader-font);
+  font-weight: var(--reader-weight, 400);
   font-size: var(--reader-size);
   line-height: var(--reader-lh);
   text-align: justify;

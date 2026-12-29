@@ -35,8 +35,15 @@
   let packSize = 20;
   const packCache = new Map();
 
-  let settings = { font: 20, lh: 1.85, family: 'serif', theme: 'paper' };
+  let settings = { font: 20, lh: 1.85, family: 'serif', theme: 'paper', bold: false };
   try { Object.assign(settings, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch (_) {}
+
+  const FONT_STACKS = {
+    serif: '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, serif',
+    kai: '"KaiTi", "STKaiti", "Kaiti SC", "Noto Serif SC", "STSong", serif',
+    fang: '"FangSong", "STFangsong", "Noto Serif SC", "STSong", serif',
+    sans: '-apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif',
+  };
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -46,20 +53,22 @@
   }
 
   function applySettings(reflow) {
-    document.body.classList.remove('theme-paper', 'theme-sepia', 'theme-night');
+    document.body.classList.remove('theme-paper', 'theme-sepia', 'theme-eye', 'theme-night');
     document.body.classList.add('theme-' + settings.theme);
-    document.documentElement.style.setProperty('--reader-size', settings.font + 'px');
-    document.documentElement.style.setProperty('--reader-lh', String(settings.lh));
-    document.documentElement.style.setProperty(
-      '--reader-font',
-      settings.family === 'sans'
-        ? '-apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif'
-        : '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, serif'
-    );
+    // body.reader-body 自己声明了这几个变量，会盖掉 html 上的同名变量，
+    // 所以真正生效的要写在 body 的 inline style 上
+    document.body.style.setProperty('--reader-size', settings.font + 'px');
+    document.body.style.setProperty('--reader-lh', String(settings.lh));
+    document.body.style.setProperty('--reader-font', FONT_STACKS[settings.family] || FONT_STACKS.serif);
+    document.body.style.setProperty('--reader-weight', settings.bold ? '700' : '400');
     document.querySelectorAll('[data-fontfamily]').forEach((b) =>
       b.classList.toggle('on', b.dataset.fontfamily === settings.family));
     document.querySelectorAll('[data-theme]').forEach((b) =>
       b.classList.toggle('on', b.dataset.theme === settings.theme));
+    document.querySelectorAll('[data-bold]').forEach((b) => {
+      b.classList.toggle('on', !!settings.bold);
+      b.textContent = '加粗：' + (settings.bold ? '开' : '关');
+    });
     const fv = $('#fontVal');
     if (fv) fv.textContent = String(settings.font);
     try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (_) {}
@@ -331,6 +340,11 @@
   document.querySelectorAll('[data-fontfamily]').forEach((b) =>
     b.addEventListener('click', () => {
       settings.family = b.dataset.fontfamily;
+      applySettings(true);
+    }));
+  document.querySelectorAll('[data-bold]').forEach((b) =>
+    b.addEventListener('click', () => {
+      settings.bold = !settings.bold;
       applySettings(true);
     }));
   document.querySelectorAll('[data-theme]').forEach((b) =>
