@@ -23,10 +23,14 @@
   </main>
 
   <footer class="rfoot" id="rfoot">
-    <span id="chLabel"></span>
-    <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="页进度">
     <span id="pageLabel"></span>
+    <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="页进度">
+    <span id="chLabel"></span>
   </footer>
+
+  <!-- 沉浸阅读时（工具栏收起）仍然常驻的两个小字：左上角章节名、左下角本页/总页 -->
+  <div class="hud hud-tl" id="hudChapter"></div>
+  <div class="hud hud-bl" id="hudPage"></div>
 
   <aside class="panel toc-panel" id="tocPanel">
     <div class="panel-head">

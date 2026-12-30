@@ -84,7 +84,7 @@ button { font: inherit; cursor: pointer; }
 }
 .rbar button, .panel button { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 6px; padding: 5px 10px; font-size: 13px; }
 .rbar button:hover { border-color: var(--accent); color: var(--accent); }
-.r-title { flex: 1; min-width: 0; text-align: center; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-title { flex: 1; min-width: 0; text-align: left; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
 .r-actions { display: flex; gap: 8px; }
 
 .stage { flex: 1 1 auto; min-height: 0; position: relative; }
@@ -114,7 +114,13 @@ button { font: inherit; cursor: pointer; }
   color: var(--muted); font-size: 12.5px; z-index: 10; transition: transform .2s, opacity .2s;
 }
 .rfoot input[type=range] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+.rfoot span { white-space: nowrap; font-size: 12px; }
+#pageLabel { min-width: 34px; text-align: left; }
 
+.hud { position: fixed; z-index: 15; font-size: 12px; line-height: 1.4; color: var(--muted); opacity: .85; pointer-events: none; text-shadow: 0 0 4px var(--bg); max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: none; }
+.hud-tl { top: 9px; left: 14px; }
+.hud-bl { bottom: 9px; left: 14px; }
+body.zen .hud { display: block; }
 body.zen .rbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 body.zen .rfoot { transform: translateY(100%); opacity: 0; pointer-events: none; }
 

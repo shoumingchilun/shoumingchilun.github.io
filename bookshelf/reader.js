@@ -85,10 +85,14 @@
     const cs = getComputedStyle(viewport);
     const padL = parseFloat(cs.paddingLeft) || 0;
     const padR = parseFloat(cs.paddingRight) || 0;
+    const padT = parseFloat(cs.paddingTop) || 0;
+    const padB = parseFloat(cs.paddingBottom) || 0;
     pageW = Math.max(160, viewport.clientWidth - padL - padR);
     pagesEl.style.transition = 'none';
     pagesEl.style.transform = 'translate3d(0,0,0)';
-    pagesEl.style.height = viewport.clientHeight + 'px';
+    // 用内容盒高度，不能用 clientHeight（含上下 padding，会多出 44px，
+    // 导致每页最后一行被底部裁掉半行）
+    pagesEl.style.height = Math.max(120, viewport.clientHeight - padT - padB) + 'px';
     pagesEl.style.columnWidth = pageW + 'px';
     pagesEl.style.columnGap = GAP + 'px';
     const total = pagesEl.scrollWidth;
@@ -192,11 +196,13 @@
 
   function updateUI() {
     if (!chapter || !toc) return;
-    barTitle.textContent = toc.title + ' · ' + chapter.t;
-    chLabel.textContent = (chapterIdx + 1) + '/' + toc.chapters.length + ' 章';
+    barTitle.textContent = chapter.t;
+    chLabel.textContent = '第 ' + (chapterIdx + 1) + ' 章 / 共 ' + toc.chapters.length + ' 章';
     slider.max = String(pages - 1);
     slider.value = String(page);
     pageLabel.textContent = (page + 1) + '/' + pages;
+    if (hudChapter) hudChapter.textContent = chapter.t;
+    if (hudPage) hudPage.textContent = (page + 1) + '/' + pages;
     document.title = chapter.t + ' · ' + toc.title;
 
     const cur = tocList.querySelector('li.cur');
